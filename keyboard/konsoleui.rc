@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE gui SYSTEM "kpartgui.dtd">
+<!-- Command+T (sent as Ctrl+T) opens a tab. The low version makes KDE take the menus from
+     Konsole itself and only the shortcut from here. -->
+<gui name="konsole" version="1">
+    <ActionProperties scheme="Default">
+        <Action name="new-tab" shortcut="Ctrl+Shift+T; Ctrl+T"/>
+    </ActionProperties>
+</gui>

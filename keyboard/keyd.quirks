@@ -1,0 +1,5 @@
+[keyd virtual keyboard]
+# Makes libinput ignore the trackpad while you type, as with the built-in keyboard.
+MatchUdevType=keyboard
+MatchName=keyd*keyboard
+AttrKeyboardIntegration=internal
