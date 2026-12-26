@@ -1,0 +1,9 @@
+[Unit]
+Description=Tell the password screen when the keyboard is ready
+DefaultDependencies=no
+After=plymouth-start.service
+
+[Service]
+Type=oneshot
+TimeoutStartSec=15
+ExecStart=/usr/local/lib/arch-mac-desktop/splash-keyboard.sh

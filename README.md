@@ -43,6 +43,16 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
 
    The change takes effect after a reboot. Keep SDDM installed: it is set to start if the new login screen fails, though that was not tested. The login screen uses copies of your settings, so run `./login/login.sh on` again after you change the display scale, keyboard layouts, fonts or trackpad settings.
 
+6. If your disk is encrypted and you use GRUB and mkinitcpio, you can add a graphical disk password screen. It has its own boot image and becomes the first menu entry, the one that starts by default. If it fails, pick plain "Arch Linux" in the boot menu.
+
+   ```bash
+   sudo pacman -S --needed plymouth librsvg
+   ./boot/splash.sh build
+   ./boot/splash.sh on
+   ```
+
+   A progress bar is shown until the keyboard works, then the password field appears. You can try the password as many times as you need. The screen flickers once before the login screen appears.
+
 ## Shortcuts
 
 | Keys | Action |
@@ -70,6 +80,7 @@ They are off by default. To turn them on, install `libdbusmenu-gtk3`, set `widge
 ## Other hardware
 
 - `keyboard/mac.conf` holds the full keyboard id. Look yours up with `sudo keyd monitor` and change it there. This was not tried on a PC keyboard, where the Windows key is not next to the space bar.
+- `boot/splash.sh` uses the kernel you are running and needs GRUB, mkinitcpio and the `sd-encrypt` hook. It was tried with `linux-t2` only.
 
 ## License
 

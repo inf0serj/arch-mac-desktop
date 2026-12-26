@@ -1,0 +1,12 @@
+#!/bin/bash
+
+build() {
+    local dir=/usr/local/lib/arch-mac-desktop
+    add_file "$dir/splash-keyboard.sh" "$dir/splash-keyboard.sh" 755
+    add_file "$dir/splash-keyboard.service" /usr/lib/systemd/system/splash-keyboard.service 644
+    add_symlink /usr/lib/systemd/system/plymouth-start.service.wants/splash-keyboard.service ../splash-keyboard.service
+}
+
+help() {
+    echo 'Tells the archmac password screen when the keyboard is ready.'
+}

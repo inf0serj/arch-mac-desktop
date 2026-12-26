@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+. "$pkgdatadir/grub-mkconfig_lib"
+kernel=/boot/vmlinuz-@KERNEL@
+image=/boot/initramfs-@KERNEL@-splash.img
+[ -s "$kernel" ] && [ -s "$image" ] || exit 0
+# After three wrong passwords systemd gives up and shows a locked emergency shell.
+# tries=0: keep asking.
+args=$GRUB_CMDLINE_LINUX
+case $args in
+  *tries=*) ;;
+  *rd.luks.options=*) args=$(echo "$args" | sed 's/rd\.luks\.options=[^ ]*/&,tries=0/g') ;;
+  *) args="$args rd.luks.options=tries=0" ;;
+esac
+# As in 10_linux.
+if [ "$GRUB_FS" = btrfs ]; then
+  subvol=$(make_system_path_relative_to_its_root /)
+  subvol=${subvol#/}
+  if [ -n "$subvol" ]; then args="rootflags=subvol=$subvol $args"; fi
+fi
+echo "Found graphical password screen: $image" >&2
+cat <<EOF
+menuentry 'Arch Linux (graphical password)' --class arch --class gnu-linux --class gnu --class os \$menuentry_id_option 'arch-splash' {
+	load_video
+	set gfxpayload=keep
+	insmod gzio
+$(prepare_grub_to_access_device "$GRUB_DEVICE_BOOT")
+	linux $(make_system_path_relative_to_its_root "$kernel") root=UUID=$GRUB_DEVICE_UUID rw $args $GRUB_CMDLINE_LINUX_DEFAULT splash plymouth.use-simpledrm
+	initrd $(make_system_path_relative_to_its_root "$image")
+}
+EOF
