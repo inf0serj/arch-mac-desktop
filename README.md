@@ -17,7 +17,7 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
 2. Install the packages.
 
    ```bash
-   sudo pacman -S --needed python keyd
+   sudo pacman -S --needed python keyd inter-font ttf-jetbrains-mono
    ```
 
 3. Try the shortcuts. They turn off by themselves after 10 minutes. If the keyboard misbehaves, press Backspace + Escape + Enter to stop `keyd`.
@@ -27,6 +27,12 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
    ```
 
    To keep them, run `./keyboard/keyboard.sh on`, then log out and back in. `./keyboard/keyboard.sh tabs` adds Command+T to Konsole.
+
+4. Set up the look. This replaces all your current panels. The icons are [MacTahoe](https://github.com/vinceliuice/MacTahoe-icon-theme), downloaded from GitHub and checked against a pinned checksum. Leave out `night` if you do not want warmer colors in the evening.
+
+   ```bash
+   for step in fonts windows switcher panels icons style night theme; do ./look/look.sh $step || break; done
+   ```
 
 ## Shortcuts
 
@@ -48,10 +54,14 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
 
 The shortcuts work on the built-in keyboard only. All other Command shortcuts are sent as Ctrl, so Command+S saves and Command+W closes a tab. KDE shortcuts that use the Meta key no longer work, except where the table covers them.
 
+## Firefox menus in the top panel
+
+They are off by default. To turn them on, install `libdbusmenu-gtk3`, set `widget.gtk.global-menu.enabled` and `widget.gtk.global-menu.wayland.enabled` to `true` in `about:config`, then restart Firefox. If you get [an empty bar](https://bugzilla.mozilla.org/show_bug.cgi?id=1995226) in the window, set both back to `false`.
+
 ## Other hardware
 
 - `keyboard/mac.conf` holds the full keyboard id. Look yours up with `sudo keyd monitor` and change it there. This was not tried on a PC keyboard, where the Windows key is not next to the space bar.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE), except for the wallpapers: their authors and licenses are in [look/wallpapers/CREDITS.md](look/wallpapers/CREDITS.md). The MacTahoe icons are not in this repository and have their own license.
