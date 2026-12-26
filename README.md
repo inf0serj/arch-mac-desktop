@@ -1,6 +1,6 @@
 # A macOS-like KDE Plasma desktop on Arch
 
-These scripts make KDE Plasma look and work more like macOS.
+These scripts give KDE Plasma Mac shortcuts, a menu bar, a dock and a matching login screen. The parts are stock KDE, apart from the icons and cursors. `keyd` and a small helper for the Fn key run in the background.
 
 Tested on one machine, a MacBook Pro 16" 2019 (MacBookPro16,1, T2) with Plasma 6.8 on Wayland. Other models need changes, see [Other hardware](#other-hardware).
 
@@ -17,7 +17,7 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
 2. Install the packages.
 
    ```bash
-   sudo pacman -S --needed python keyd inter-font ttf-jetbrains-mono
+   sudo pacman -S --needed python keyd inter-font ttf-jetbrains-mono plasma-login-manager
    ```
 
 3. Try the shortcuts. They turn off by themselves after 10 minutes. If the keyboard misbehaves, press Backspace + Escape + Enter to stop `keyd`.
@@ -33,6 +33,15 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
    ```bash
    for step in fonts windows switcher panels icons style night theme; do ./look/look.sh $step || break; done
    ```
+
+5. Change the login screen. First check that you can log in on a text console (Control+Option+F5, back with Control+Option+F2, or F1 if F2 shows no desktop). You will need it if a login screen fails.
+
+   ```bash
+   ./login/login.sh lock
+   ./login/login.sh on
+   ```
+
+   The change takes effect after a reboot. Keep SDDM installed: it is set to start if the new login screen fails, though that was not tested. The login screen uses copies of your settings, so run `./login/login.sh on` again after you change the display scale, keyboard layouts, fonts or trackpad settings.
 
 ## Shortcuts
 
