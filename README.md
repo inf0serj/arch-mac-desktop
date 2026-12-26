@@ -2,6 +2,13 @@
 
 These scripts give KDE Plasma Mac shortcuts, a menu bar, a dock and a matching login screen. The parts are stock KDE, apart from the icons and cursors. `keyd` and a small helper for the Fn key run in the background.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark.jpg">
+  <img src="screenshots/light.jpg" alt="Plasma desktop with a menu bar at the top, a dock at the bottom, Dolphin and Konsole">
+</picture>
+
+The [light](screenshots/light.jpg) and [dark](screenshots/dark.jpg) themes switch with the time of day.
+
 Tested on one machine, a MacBook Pro 16" 2019 (MacBookPro16,1, T2) with Plasma 6.8 on Wayland. Other models need changes, see [Other hardware](#other-hardware).
 
 ## Install
@@ -94,4 +101,4 @@ They are off by default. To turn them on, install `libdbusmenu-gtk3`, set `widge
 
 ## License
 
-[MIT](LICENSE), except for the wallpapers: their authors and licenses are in [look/wallpapers/CREDITS.md](look/wallpapers/CREDITS.md). The MacTahoe icons are not in this repository and have their own license.
+[MIT](LICENSE), except for the wallpapers, also visible in the screenshots: their authors and licenses are in [look/wallpapers/CREDITS.md](look/wallpapers/CREDITS.md). The MacTahoe icons are not in this repository and have their own license.
