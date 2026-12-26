@@ -8,7 +8,7 @@ Tested on one machine, a MacBook Pro 16" 2019 (MacBookPro16,1, T2) with Plasma 6
 
 Run everything as a regular user. The scripts call `sudo` themselves when they need it.
 
-1. Save the current settings. `backup.sh restore` puts a copy back.
+1. Save the current settings. `undo.sh` returns to this copy.
 
    ```bash
    ./backup.sh
@@ -52,6 +52,16 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
    ```
 
    A progress bar is shown until the keyboard works, then the password field appears. You can try the password as many times as you need. The screen flickers once before the login screen appears.
+
+## Undo
+
+```bash
+./undo.sh
+```
+
+It asks first, then brings back SDDM, removes the shortcuts and the password screen, and restores the oldest saved settings. Changes you made to those KDE settings since then are lost, but the script saves a copy of the current ones first. It also works in a text console. If a step fails, it finishes the others and lists what to repeat.
+
+To undo one part, use `keyboard.sh off`, `keyboard.sh tabs-off`, `login.sh off`, `look.sh night-off` or `splash.sh off`. For the rest of the look, restore a saved copy with `backup.sh restore`.
 
 ## Shortcuts
 
