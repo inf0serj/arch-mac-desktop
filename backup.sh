@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Save or restore the KDE settings that this project changes.
+# Save or restore KDE settings.
 #   ./backup.sh             save a copy
 #   ./backup.sh list        list saved copies
 #   ./backup.sh restore ID  put a copy back, then log out and in

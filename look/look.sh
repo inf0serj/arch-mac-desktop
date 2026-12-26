@@ -4,7 +4,6 @@
 #   ./look.sh windows  window buttons on the left
 #   ./look.sh switcher Command+Tab shows one window preview per program
 #   ./look.sh panels   menu bar and dock; replaces ALL current panels
-#   ./look.sh clock    date like "Sat Dec 26" next to the time
 #   ./look.sh battery  keep the battery icon visible when fully charged
 #   ./look.sh icons    download MacTahoe icons and cursors for this user only
 #   ./look.sh style    rounded dock with dots, penguin icon, trash icon, wallpapers
@@ -96,15 +95,7 @@ case ${1:-} in
           var shown = String(w.readConfig('shownItems', '')).split(',').filter(Boolean);
           if (shown.indexOf('org.kde.plasma.battery') < 0) shown.push('org.kde.plasma.battery');
           w.writeConfig('shownItems', shown); w.reloadConfig(); print(shown); }) })" ;;
-  clock)
-    gdbus call --session --dest org.kde.plasmashell --object-path /PlasmaShell \
-      --method org.kde.PlasmaShell.evaluateScript "
-        panels().forEach(function (p) { p.widgets('org.kde.plasma.digitalclock').forEach(function (w) {
-          w.currentConfigGroup = ['Appearance'];
-          w.writeConfig('dateDisplayFormat', 1); w.writeConfig('dateFormat', 'custom');
-          w.writeConfig('customDateFormat', 'ddd MMM d'); w.reloadConfig(); }) })" >/dev/null ;;
   icons)
-    # Taken from the author's GitHub, checked against a pinned sum.
     tag=2026-09-10
     sum=6330369e9e10a28cfc8da598ebf63a7204be705403519963ff84e1cb84719d35
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -159,5 +150,5 @@ case ${1:-} in
     kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel local.archmac.dark
     plasma-apply-lookandfeel -a local.archmac.light
     kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel --type bool --notify true ;;
-  *) sed -n '2,13p' look.sh; exit 2 ;;
+  *) sed -n '2,12p' look.sh; exit 2 ;;
 esac
