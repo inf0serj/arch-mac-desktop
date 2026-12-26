@@ -94,6 +94,8 @@ The shortcuts work on the built-in keyboard only. All other Command shortcuts ar
 
 They are off by default. To turn them on, install `libdbusmenu-gtk3`, set `widget.gtk.global-menu.enabled` and `widget.gtk.global-menu.wayland.enabled` to `true` in `about:config`, then restart Firefox. If you get [an empty bar](https://bugzilla.mozilla.org/show_bug.cgi?id=1995226) in the window, set both back to `false`.
 
+This menu can overheat the Mac. On a MacBookPro16,1 with KDE Plasma 6.8 it twice kept Firefox and `plasmashell` busy, and the second time they were sending each other menu updates nonstop. Together they used more than one CPU core, and with a GPU test running the CPU reached 100 °C. Setting both options to `false` and restarting Firefox stopped it. If the fans get loud while Firefox is open, check these two processes in `top`.
+
 ## Other hardware
 
 - `keyboard/mac.conf` holds the full keyboard id. Look yours up with `sudo keyd monitor` and change it there. This was not tried on a PC keyboard, where the Windows key is not next to the space bar.
