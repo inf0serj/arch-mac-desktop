@@ -10,6 +10,7 @@
 #   ./look.sh night    warmer screen colors in the evening (night-off undoes it)
 #   ./look.sh theme    light and dark global themes that switch with the time of day
 #   ./look.sh pinch    pinch with four fingers to open search (pinch-off undoes it)
+#   ./look.sh taps     three-finger tap stops pasting selected text (taps-off undoes it)
 # Make a copy first: ../backup.sh
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -137,6 +138,12 @@ case ${1:-} in
       script loadDeclarativeScript "$dir/contents/ui/main.qml" "$id"
       script start
     fi ;;
+  taps)
+    kwriteconfig6 --file kwinrc --group Wayland --key EnablePrimarySelection --type bool false
+    echo 'Log out and back in to apply it.' ;;
+  taps-off)
+    kwriteconfig6 --file kwinrc --group Wayland --key EnablePrimarySelection --delete
+    echo 'Log out and back in to apply it.' ;;
   style)
     python3 make-assets.py "$DATA"
     # The trash widget asks for the outline icon; give it the full-color one.
@@ -166,5 +173,5 @@ case ${1:-} in
     kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel local.archmac.dark
     plasma-apply-lookandfeel -a local.archmac.light
     kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel --type bool --notify true ;;
-  *) sed -n '2,13p' look.sh; exit 2 ;;
+  *) sed -n '2,14p' look.sh; exit 2 ;;
 esac
