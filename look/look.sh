@@ -9,6 +9,7 @@
 #   ./look.sh style    rounded dock with dots, penguin icon, trash icon, wallpapers
 #   ./look.sh night    warmer screen colors in the evening (night-off undoes it)
 #   ./look.sh theme    light and dark global themes that switch with the time of day
+#   ./look.sh pinch    pinch with four fingers to open search (pinch-off undoes it)
 # Make a copy first: ../backup.sh
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -121,6 +122,21 @@ case ${1:-} in
     # KWin reacts only to a value that changes.
     kwriteconfig6 --file kwinrc --group NightColor --key Active --delete
     kwriteconfig6 --notify --file kwinrc --group NightColor --key Active --type bool "$on" ;;
+  pinch|pinch-off)
+    id=archmac-pinch-search
+    dir=$DATA/kwin/scripts/$id
+    script() { gdbus call --session --dest org.kde.KWin --object-path /Scripting --method "org.kde.kwin.Scripting.$1" "${@:2}" >/dev/null; }
+    on=true; [[ $1 == pinch ]] || on=false
+    kwriteconfig6 --file kwinrc --group Plugins --key "${id}Enabled" --type bool "$on"
+    script unloadScript "$id"
+    rm -rf "$dir"
+    if [[ $on == true ]]; then
+      mkdir -p "${dir%/*}"
+      cp -r pinch-search "$dir"
+      # KWin does not notice a new script right away, so load it by path.
+      script loadDeclarativeScript "$dir/contents/ui/main.qml" "$id"
+      script start
+    fi ;;
   style)
     python3 make-assets.py "$DATA"
     # The trash widget asks for the outline icon; give it the full-color one.
@@ -150,5 +166,5 @@ case ${1:-} in
     kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel local.archmac.dark
     plasma-apply-lookandfeel -a local.archmac.light
     kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel --type bool --notify true ;;
-  *) sed -n '2,12p' look.sh; exit 2 ;;
+  *) sed -n '2,13p' look.sh; exit 2 ;;
 esac

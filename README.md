@@ -38,7 +38,7 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
 4. Set up the look. This replaces all your current panels. The icons are [MacTahoe](https://github.com/vinceliuice/MacTahoe-icon-theme), downloaded from GitHub and checked against a pinned checksum. Leave out `night` if you do not want warmer colors in the evening.
 
    ```bash
-   for step in fonts windows switcher panels icons style night theme; do ./look/look.sh $step || break; done
+   for step in fonts windows switcher panels icons style night theme pinch; do ./look/look.sh $step || break; done
    ```
 
 5. Change the login screen. First check that you can log in on a text console (Control+Option+F5, back with Control+Option+F2, or F1 if F2 shows no desktop). You will need it if a login screen fails.
@@ -68,7 +68,7 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
 
 It asks first, then brings back SDDM, removes the shortcuts and the password screen, and restores the oldest saved settings. Changes you made to those KDE settings since then are lost, but the script saves a copy of the current ones first. It also works in a text console. If a step fails, it finishes the others and lists what to repeat.
 
-To undo one part, use `keyboard.sh off`, `keyboard.sh tabs-off`, `login.sh off`, `look.sh night-off` or `splash.sh off`. For the rest of the look, restore a saved copy with `backup.sh restore`.
+To undo one part, use `keyboard.sh off`, `keyboard.sh tabs-off`, `login.sh off`, `look.sh night-off`, `look.sh pinch-off` or `splash.sh off`. For the rest of the look, restore a saved copy with `backup.sh restore`.
 
 ## Shortcuts
 
@@ -87,6 +87,7 @@ To undo one part, use `keyboard.sh off`, `keyboard.sh tabs-off`, `login.sh off`,
 | Command+Control+Q | Lock the screen |
 | Control+left, right | Previous, next desktop |
 | Control+up | Overview |
+| Pinch with four fingers | Search |
 
 The shortcuts work on the built-in keyboard only. All other Command shortcuts are sent as Ctrl, so Command+S saves and Command+W closes a tab. KDE shortcuts that use the Meta key no longer work, except where the table covers them.
 

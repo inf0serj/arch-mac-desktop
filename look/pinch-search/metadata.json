@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "archmac-pinch-search",
+        "Name": "Pinch to Search",
+        "Description": "Pinch with four fingers to open search",
+        "License": "MIT"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}
