@@ -40,5 +40,5 @@ cat <<END
 
 Done. Reboot now.
 Themes, icons and wallpapers stay on disk but are no longer used. To delete them after the reboot:
-  rm -r "$DATA"/{archmac,wallpapers/ArchMacTahoe,plasma/desktoptheme/archmac} "$DATA"/plasma/look-and-feel/local.archmac.* "$DATA"/icons/MacTahoe* "$DATA"/kwin/scripts/archmac-pinch-search
+  rm -r "$DATA"/{archmac,wallpapers/ArchMacTahoe,plasma/desktoptheme/archmac} "$DATA"/plasma/look-and-feel/local.archmac.* "$DATA"/icons/MacTahoe* "$DATA"/kwin/scripts/archmac-*
 END
