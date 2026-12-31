@@ -27,6 +27,7 @@ dock.hiding = "dodgewindows";
 var tasks = dock.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", LAUNCHERS);
+tasks.writeConfig("showOnlyCurrentDesktop", false);
 dock.addWidget("org.kde.plasma.trash");
 
 if (bar.widgets().length === 5 && dock.widgets().length === 2) {
