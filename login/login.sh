@@ -76,6 +76,7 @@ case ${1:-} in
     sudo systemctl enable plasmalogin || { sudo systemctl enable sddm; echo 'Failed, SDDM is back.' >&2; exit 1; }
     echo 'On from the next boot. The desktop is then on Control+Option+F2. The way back: login.sh off, then reboot.' ;;
   off)
+    [[ -x /usr/bin/sddm ]] || { echo 'Install SDDM first: sudo pacman -S sddm. Nothing changed.' >&2; exit 1; }
     # It may be uninstalled already. --force: SDDM takes over even if a link to it is left.
     sudo systemctl disable plasmalogin || true
     sudo systemctl enable --force sddm

@@ -26,7 +26,7 @@ failed=()
 # A step that fails must not stop the others.
 step() { "$@" || failed+=("$*"); }
 
-if [[ -e /etc/plasmalogin.conf ]] || systemctl is-enabled --quiet plasmalogin 2>/dev/null; then step ./login/login.sh off; fi
+if [[ -e /etc/systemd/system/plasmalogin.service.d/arch-mac-desktop.conf ]]; then step ./login/login.sh off; fi
 if [[ -e /etc/mkinitcpio-splash.conf ]]; then step ./boot/splash.sh off; fi
 if [[ -e /etc/keyd/mac.conf ]]; then step ./keyboard/keyboard.sh off; fi
 step ./keyboard/keyboard.sh tabs-off
