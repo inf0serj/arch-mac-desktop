@@ -133,8 +133,11 @@ case ${1:-} in
     done
     echo "Installed to $ICONS. Next: ./look.sh style" ;;
   night|night-off)
-    on=true; [[ $1 == night ]] || on=false
-    kwriteconfig6 --file kwinrc --group NightColor --key NightTemperature 4500
+    on=false
+    if [[ $1 == night ]]; then
+      on=true
+      kwriteconfig6 --file kwinrc --group NightColor --key NightTemperature 4500
+    fi
     # KWin reacts only to a value that changes.
     kwriteconfig6 --file kwinrc --group NightColor --key Active --delete
     kwriteconfig6 --notify --file kwinrc --group NightColor --key Active --type bool "$on" ;;
