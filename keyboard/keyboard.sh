@@ -73,6 +73,7 @@ case ${1:-} in
        # keyd may be uninstalled already, our files must go anyway.
        sudo systemctl disable --now keyd || true
        sudo rm -f "$CONF" "$UNIT" "$BRIDGE"
+       sudo rmdir "${BRIDGE%/*}" 2>/dev/null || true
        sudo systemctl daemon-reload
        set_section keyd.quirks off
        echo 'Off.' ;;

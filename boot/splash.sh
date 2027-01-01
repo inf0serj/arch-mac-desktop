@@ -89,6 +89,7 @@ case ${1:-} in
     if command -v plymouth-set-default-theme >/dev/null; then sudo plymouth-set-default-theme --reset; fi
     sudo rm -f "$IMAGE" "$CONF" "$HOOK" "$LIB"/splash-keyboard.{sh,service}
     sudo rm -rf "$THEME"
+    sudo rmdir "$LIB" 2>/dev/null || true
     echo 'Off. Plymouth itself can go too: sudo pacman -Rns plymouth' ;;
   *) sed -n '3,5p' splash.sh; exit 2 ;;
 esac

@@ -111,7 +111,7 @@ case ${1:-} in
           w.currentConfigGroup = ['General'];
           var shown = String(w.readConfig('shownItems', '')).split(',').filter(Boolean);
           if (shown.indexOf('org.kde.plasma.battery') < 0) shown.push('org.kde.plasma.battery');
-          w.writeConfig('shownItems', shown); w.reloadConfig(); print(shown); }) })" ;;
+          w.writeConfig('shownItems', shown); w.reloadConfig(); }) })" >/dev/null ;;
   icons)
     tag=2026-09-10
     sum=6330369e9e10a28cfc8da598ebf63a7204be705403519963ff84e1cb84719d35
@@ -120,17 +120,15 @@ case ${1:-} in
       "https://github.com/vinceliuice/MacTahoe-icon-theme/archive/refs/tags/$tag.tar.gz"
     sha256sum -c --quiet <<<"$sum  $tmp/icons.tar.gz" || { echo 'Checksum mismatch, nothing installed.' >&2; exit 1; }
     mkdir "$tmp/src"; tar -xzf "$tmp/icons.tar.gz" -C "$tmp/src" --strip-components=1 --no-same-owner
-    # Cursors are installed below as separate themes, so skip the embedded copies.
+    # The cursors are installed below as a separate theme, so skip the embedded copies.
     sed -i 's/install_theme && install_cursor_theme/install_theme/' "$tmp/src/install.sh"
     mkdir -p "$ICONS"
     bash "$tmp/src/install.sh" -d "$ICONS"
     # Icons missing from the dark theme must come from the dark Breeze.
     sed -i 's/^Inherits=.*/Inherits=breeze-dark,hicolor/' "$ICONS/MacTahoe-dark/index.theme"
     sed -i 's/^Inherits=.*/Inherits=breeze,hicolor/' "$ICONS"/MacTahoe{,-light}/index.theme
-    for v in '' -dark; do
-      rm -rf "$ICONS/MacTahoe$v-cursors"
-      cp -r "$tmp/src/cursors/dist$v" "$ICONS/MacTahoe$v-cursors"
-    done
+    rm -rf "$ICONS/MacTahoe-cursors"
+    cp -r "$tmp/src/cursors/dist" "$ICONS/MacTahoe-cursors"
     echo "Installed to $ICONS. Next: ./look.sh style" ;;
   night|night-off)
     on=false

@@ -83,6 +83,7 @@ case ${1:-} in
     if [[ -e $CONF ]] && grep -qxF "$MARK" "$CONF"; then sudo rm -f "$CONF"; fi
     sudo rm -f "$DROPIN" "${COPIED[@]/#/$GREETER/.config/}"
     sudo rm -rf "$GREETER/wallpapers/ArchMacTahoe"
+    sudo rmdir "${DROPIN%/*}" 2>/dev/null || true
     sudo systemctl daemon-reload
     echo 'SDDM is back from the next boot.' ;;
   *) sed -n '3,5p' login.sh; exit 2 ;;
