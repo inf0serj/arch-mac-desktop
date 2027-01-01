@@ -65,7 +65,10 @@ case ${1:-} in
     usual=$(sudo lsinitcpio "/boot/initramfs-$KERNEL.img")
     new=$(sudo lsinitcpio "$IMAGE")
     lost=$(missing "$usual" "$new")
-    [[ -z $lost ]] || { printf 'Missing in the image, do not start the computer with it:\n%s\n' "$lost" >&2; exit 1; }
+    if [[ -n $lost ]]; then
+      sudo rm -f "$IMAGE"; strip_preset
+      printf 'Missing in the image, so it was removed:\n%s\n' "$lost" >&2; exit 1
+    fi
     echo 'Built and checked. Next: ./splash.sh on' ;;
   on)
     sudo test -s "$IMAGE" || { echo 'Run first: ./splash.sh build' >&2; exit 1; }
