@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# macOS-like look built from stock KDE parts. No sudo needed.
-#   ./look.sh fonts    Inter for the interface, JetBrains Mono for code
-#   ./look.sh windows  window buttons on the left
-#   ./look.sh switcher Command+Tab shows one window preview per program
-#   ./look.sh panels   menu bar and dock; replaces ALL current panels
-#   ./look.sh battery  keep the battery icon visible when fully charged
-#   ./look.sh icons    download MacTahoe icons and cursors for this user only
-#   ./look.sh style    rounded dock with dots, penguin icon, trash icon, wallpapers
-#   ./look.sh night    warmer screen colors in the evening (night-off undoes it)
-#   ./look.sh theme    light and dark global themes that switch with the time of day
-#   ./look.sh pinch    pinch with four fingers to open search (pinch-off undoes it)
-#   ./look.sh swipes   shorter three-finger swipes switch desktops (swipes-off undoes it)
-#   ./look.sh taps     three-finger tap stops pasting selected text (taps-off undoes it)
-# Make a copy first: ../backup.sh
+# macOS-like look for KDE Plasma. No sudo needed.
+#   ./look/look.sh fonts    Inter for the interface, JetBrains Mono for code
+#   ./look/look.sh windows  window buttons on the left
+#   ./look/look.sh switcher Command+Tab shows one window preview per program
+#   ./look/look.sh panels   menu bar and dock; replaces ALL current panels
+#   ./look/look.sh battery  keep the battery icon visible when fully charged
+#   ./look/look.sh icons    download MacTahoe icons and cursors for this user only
+#   ./look/look.sh style    rounded dock with dots, penguin and trash icons, wallpapers, notifications at the top right
+#   ./look/look.sh night    warmer screen colors in the evening (night-off undoes it)
+#   ./look/look.sh theme    light and dark global themes that switch with the time of day
+#   ./look/look.sh pinch    pinch with four fingers to open search (pinch-off undoes it)
+#   ./look/look.sh swipes   shorter three-finger swipes switch desktops (swipes-off undoes it)
+#   ./look/look.sh taps     three-finger tap stops pasting selected text (taps-off undoes it)
+# Make a copy first: ./backup.sh
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 (( EUID != 0 )) || { echo 'Run this as a regular user.' >&2; exit 1; }
@@ -129,7 +129,7 @@ case ${1:-} in
     sed -i 's/^Inherits=.*/Inherits=breeze,hicolor/' "$ICONS"/MacTahoe{,-light}/index.theme
     rm -rf "$ICONS/MacTahoe-cursors"
     cp -r "$tmp/src/cursors/dist" "$ICONS/MacTahoe-cursors"
-    echo "Installed to $ICONS. Next: ./look.sh style" ;;
+    echo "Installed to $ICONS. Next: ./look/look.sh style" ;;
   night|night-off)
     on=false
     if [[ $1 == night ]]; then
@@ -170,8 +170,8 @@ case ${1:-} in
     plasma-apply-desktoptheme archmac
     plasma-apply-wallpaperimage "$DATA/wallpapers/ArchMacTahoe" ;;
   theme)
-    [[ -d $ICONS/MacTahoe-light && -d $ICONS/MacTahoe-cursors ]] || { echo 'Run first: ./look.sh icons' >&2; exit 1; }
-    [[ -d $DATA/plasma/desktoptheme/archmac ]] || { echo 'Run first: ./look.sh style' >&2; exit 1; }
+    [[ -d $ICONS/MacTahoe-light && -d $ICONS/MacTahoe-cursors ]] || { echo 'Run first: ./look/look.sh icons' >&2; exit 1; }
+    [[ -d $DATA/plasma/desktoptheme/archmac ]] || { echo 'Run first: ./look/look.sh style' >&2; exit 1; }
     make_theme Light BreezeLight MacTahoe-light
     make_theme Dark BreezeDark MacTahoe-dark
     kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel local.archmac.light

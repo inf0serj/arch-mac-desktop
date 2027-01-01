@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Login and lock screens in the same style. Run as a regular user.
-#   ./login.sh lock   put our wallpaper on the lock screen
-#   ./login.sh on     use Plasma Login Manager instead of SDDM from the next boot
-#   ./login.sh off    go back to SDDM from the next boot (also works in a text console)
+#   ./login/login.sh lock   put our wallpaper on the lock screen
+#   ./login/login.sh on     use Plasma Login Manager instead of SDDM from the next boot
+#   ./login/login.sh off    go back to SDDM from the next boot (also works in a text console)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 (( EUID != 0 )) || { echo 'Run this as a regular user.' >&2; exit 1; }
@@ -14,10 +14,10 @@ DROPIN=/etc/systemd/system/plasmalogin.service.d/arch-mac-desktop.conf
 MARK='# Written by arch-mac-desktop'  # tells our file from yours
 COPIED=(kdeglobals kxkbrc kcminputrc kwinoutputconfig.json plasma-localerc)
 
-need_paper() { [[ -d $PAPER ]] || { echo 'Run first: look/look.sh style' >&2; exit 1; }; }
+need_paper() { [[ -d $PAPER ]] || { echo 'Run first: ./look/look.sh style' >&2; exit 1; }; }
 
 # The login screen runs as another user and cannot read this home folder,
-# so it gets copies: display scale, keyboard layouts, trackpad and fonts.
+# so it gets copies: display scale, keyboard layouts, language, trackpad and fonts.
 stage() {
   local f
   for f in "${COPIED[@]}"; do
@@ -74,7 +74,7 @@ case ${1:-} in
     sudo install -D -m644 "$tmp/dropin.conf" "$DROPIN"
     sudo systemctl disable sddm
     sudo systemctl enable plasmalogin || { sudo systemctl enable sddm; echo 'Failed, SDDM is back.' >&2; exit 1; }
-    echo 'On from the next boot. The desktop is then on Control+Option+F2. The way back: login.sh off, then reboot.' ;;
+    echo 'On from the next boot. The desktop is then on Control+Option+F2. The way back: ./login/login.sh off, then reboot.' ;;
   off)
     [[ -x /usr/bin/sddm ]] || { echo 'Install SDDM first: sudo pacman -S sddm. Nothing changed.' >&2; exit 1; }
     # It may be uninstalled already. --force: SDDM takes over even if a link to it is left.

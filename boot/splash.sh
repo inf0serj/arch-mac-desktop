@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Graphical disk password screen (Plymouth). Run as a regular user.
-#   ./splash.sh build  make a separate boot image; the boot menu does not change
-#   ./splash.sh on     add it to the boot menu as the first entry
-#   ./splash.sh off    remove the menu entry, the image and the theme
+#   ./boot/splash.sh build  make a separate boot image; the boot menu does not change
+#   ./boot/splash.sh on     add it to the boot menu as the first entry
+#   ./boot/splash.sh off    remove the menu entry, the image and the theme
 # The usual boot image and its menu entries stay as they are: they are the way back.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -69,9 +69,9 @@ case ${1:-} in
       sudo rm -f "$IMAGE"; strip_preset
       printf 'Missing in the image, so it was removed:\n%s\n' "$lost" >&2; exit 1
     fi
-    echo 'Built and checked. Next: ./splash.sh on' ;;
+    echo 'Built and checked. Next: ./boot/splash.sh on' ;;
   on)
-    sudo test -s "$IMAGE" || { echo 'Run first: ./splash.sh build' >&2; exit 1; }
+    sudo test -s "$IMAGE" || { echo 'Run first: ./boot/splash.sh build' >&2; exit 1; }
     sed "s/@KERNEL@/$KERNEL/" 09_splash | sudo install -m755 /dev/stdin "$MENU"
     if ! { sudo grub-mkconfig -o /boot/grub/grub.cfg.new &&
            sudo grub-script-check /boot/grub/grub.cfg.new &&

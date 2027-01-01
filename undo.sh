@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Put everything back: login screen, keyboard and all saved KDE settings.
+# Put everything back: login screen, disk password screen, keyboard and saved KDE settings.
 #   ./undo.sh             return to the oldest copy made by backup.sh
 #   ./undo.sh BACKUP_ID   return to another copy (see ./backup.sh list)
 # Asks before changing anything. Works in a text console too.

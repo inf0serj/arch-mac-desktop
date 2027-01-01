@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # macOS-like shortcuts through keyd. Run as a regular user.
-#   ./keyboard.sh try   turn on for 10 minutes, then off by itself
-#   ./keyboard.sh on    turn on permanently
-#   ./keyboard.sh off   turn off and remove the settings
-#   ./keyboard.sh tabs  Command+T opens a tab in Konsole (tabs-off undoes it), no sudo
+#   ./keyboard/keyboard.sh try   turn on for 10 minutes, then off by itself
+#   ./keyboard/keyboard.sh on    turn on permanently
+#   ./keyboard/keyboard.sh off   turn off and remove the settings
+#   ./keyboard/keyboard.sh tabs  Command+T opens a tab in Konsole (tabs-off undoes it), no sudo
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 CONF=/etc/keyd/mac.conf
-ID=$(sed -n 's/^k://p' mac.conf)  # the keyboard, set in mac.conf
+ID=$(sed -n 's/^k://p' mac.conf)
 QUIRKS=/etc/libinput/local-overrides.quirks
 BRIDGE=/usr/local/lib/arch-mac-desktop/fn-bridge.py
 UNIT=/etc/systemd/system/keyd-fn-bridge.service
@@ -59,7 +59,7 @@ verify() {
 cancel_timer() { sudo systemctl stop keyd-try.timer 2>/dev/null || true; }
 
 case ${1:-} in
-  try) if systemctl is-enabled --quiet keyd; then echo 'Already on permanently. Turn it off first: ./keyboard.sh off' >&2; exit 1; fi
+  try) if systemctl is-enabled --quiet keyd; then echo 'Already on permanently. Turn it off first: ./keyboard/keyboard.sh off' >&2; exit 1; fi
        put; cancel_timer
        sudo systemd-run --quiet --collect --unit=keyd-try --on-active=10min systemctl stop keyd
        sudo systemctl restart keyd; verify; bridge
