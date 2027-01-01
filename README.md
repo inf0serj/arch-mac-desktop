@@ -1,6 +1,6 @@
 # A macOS-like KDE Plasma desktop on Arch
 
-These scripts give KDE Plasma Mac shortcuts, a menu bar, a dock and a matching login screen. The parts are stock KDE, apart from the icons and cursors. `keyd` and a small helper for the Fn key run in the background.
+These scripts give KDE Plasma Mac shortcuts, a menu bar, a dock and a matching login screen. The desktop is stock KDE and Breeze with a few additions: a Plasma style for the dock, two small KWin scripts, wallpapers, and the MacTahoe icons and cursors. `keyd` and a small helper for the Fn key run in the background.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/dark.jpg">
@@ -50,7 +50,7 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
    ./login/login.sh on
    ```
 
-   The change takes effect after a reboot. Keep SDDM installed: it is set to start if the new login screen fails, though that was not tested. The login screen uses copies of your settings, so run `./login/login.sh on` again after you change the display scale, keyboard layouts, fonts or trackpad settings.
+   The change takes effect after a reboot. Keep SDDM installed: it is set to start if the new login screen fails, though that was not tested. The login screen uses copies of your settings, so run `./login/login.sh on` again after you change the display scale, keyboard layouts, language, fonts or trackpad settings.
 
 6. If your disk is encrypted and you use GRUB and mkinitcpio, you can add a graphical disk password screen. It has its own boot image and becomes the first menu entry, the one that starts by default. If it fails, pick plain "Arch Linux" in the boot menu.
 
@@ -70,7 +70,7 @@ Run everything as a regular user. The scripts call `sudo` themselves when they n
 
 It asks first, then brings back SDDM, removes the shortcuts and the password screen, and restores the oldest saved settings. Changes you made to those KDE settings since then are lost, but the script saves a copy of the current ones first. It also works in a text console. If a step fails, it finishes the others and lists what to repeat.
 
-To undo one part, use `keyboard.sh off`, `keyboard.sh tabs-off`, `login.sh off`, `look.sh night-off`, `look.sh pinch-off`, `look.sh swipes-off`, `look.sh taps-off` or `splash.sh off`. For the rest of the look, restore a saved copy with `backup.sh restore`.
+To undo one part, run `./keyboard/keyboard.sh off`, `./keyboard/keyboard.sh tabs-off`, `./login/login.sh off`, `./boot/splash.sh off`, or `./look/look.sh` with `night-off`, `pinch-off`, `swipes-off` or `taps-off`. For the rest of the look, pick a copy from `./backup.sh list` and run `./backup.sh restore ID`.
 
 ## Shortcuts
 
@@ -107,4 +107,4 @@ This menu can overheat the Mac. On a MacBookPro16,1 with KDE Plasma 6.8 it twice
 
 ## License
 
-[MIT](LICENSE), except for the wallpapers, also visible in the screenshots: their authors and licenses are in [look/wallpapers/CREDITS.md](look/wallpapers/CREDITS.md). The MacTahoe icons are not in this repository and have their own license.
+[MIT](LICENSE). The wallpapers, which also appear in the screenshots, have their own authors and licenses, listed in [look/wallpapers/CREDITS.md](look/wallpapers/CREDITS.md). The MacTahoe icons are not in this repository and have their own license.
