@@ -9,7 +9,9 @@ CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}
 FILES=(kdeglobals kwinrc kxkbrc kcminputrc kglobalshortcutsrc plasmarc plasmashellrc
        plasma-org.kde.plasma.desktop-appletsrc kscreenlockerrc krunnerrc plasmanotifyrc ksplashrc
        dolphinrc konsolerc breezerc auroraerc gtk-3.0/settings.ini gtk-4.0/settings.ini
-       fontconfig/fonts.conf)
+       fontconfig/fonts.conf
+       kdedefaults/kdeglobals kdedefaults/kcminputrc kdedefaults/kwinrc kdedefaults/plasmarc
+       kdedefaults/ksplashrc kdedefaults/package)
 save() {
   local id dir f; id=$(date +%Y%m%d-%H%M%S)${1:-}; dir=$STORE/$id
   mkdir -p "$dir"; chmod 700 "$STORE" "$dir"
