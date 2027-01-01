@@ -130,7 +130,7 @@ write(out / 'archmac/penguin.svg', PENGUIN)
 
 wp = out / 'wallpapers/ArchMacTahoe'
 write(wp / 'metadata.json', json.dumps({
-    'KPlugin': {'Id': 'ArchMacTahoe', 'Name': 'Arch Mac Tahoe', 'License': 'CC-BY-2.0',
+    'KPlugin': {'Id': 'ArchMacTahoe', 'Name': 'Arch Mac Tahoe', 'License': 'CC-BY-2.0 AND CC0-1.0',
                 'Authors': [{'Name': 'Trevor Bexon (day)'}, {'Name': 'Levi Bare (night)'}]}}, indent=4))
 photos = pathlib.Path(__file__).resolve().parent / 'wallpapers'
 for name, folder in (('light', 'images'), ('dark', 'images_dark')):
