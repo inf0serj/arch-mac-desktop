@@ -36,9 +36,13 @@ if (( ${#failed[@]} )); then
   printf '  %s\n' "${failed[@]}" >&2
   exit 1
 fi
-cat <<END
-
-Done. Reboot now.
-Themes, icons and wallpapers stay on disk but are no longer used. To delete them after the reboot:
-  rm -r "$DATA"/{archmac,wallpapers/ArchMacTahoe,plasma/desktoptheme/archmac} "$DATA"/plasma/look-and-feel/local.archmac.* "$DATA"/icons/MacTahoe* "$DATA"/kwin/scripts/archmac-*
-END
+printf '\nDone. Reboot now.\n'
+shopt -s nullglob
+left=("$DATA"/{archmac,wallpapers/ArchMacTahoe,plasma/desktoptheme/archmac} "$DATA"/plasma/look-and-feel/local.archmac.*
+      "$DATA"/icons/MacTahoe* "$DATA"/kwin/scripts/archmac-*)
+found=()
+for f in "${left[@]}"; do if [[ -e $f ]]; then found+=("$f"); fi; done
+if (( ${#found[@]} )); then
+  echo 'Themes, icons and wallpapers stay on disk but are no longer used. To delete them after the reboot:'
+  printf '  rm -r'; printf ' %q' "${found[@]}"; echo
+fi
